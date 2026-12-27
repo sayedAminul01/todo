@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>aW Todo has moved to AlienWeb</title>
+<title>aW Todo has moved to AlienWeb To-Do</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://alienweb.in/privacy-policy">
 <script>
-// aW Todo is closed. Visitors with no saved tasks go straight to AlienWeb; anyone with tasks saved in this browser can download them first.
+// aW Todo moved to AlienWeb. Tasks saved in this browser are carried over to the new To-Do List automatically.
 (function () {
   var list = [];
   try { list = JSON.parse(localStorage.getItem('alienwebTasks')) || []; } catch (e) { list = []; }
-  if (!list.length) { location.replace('https://alienweb.in/privacy-policy'); return; }
-  window.__tasks = list;
+  if (list.length) { location.replace('https://alienweb.in/tools/todo-list#import=' + encodeURIComponent(JSON.stringify(list))); return; }
+  location.replace('https://alienweb.in/privacy-policy');
 })();
 </script>
 <noscript><meta http-equiv="refresh" content="0; url=https://alienweb.in/privacy-policy"></noscript>
@@ -26,26 +26,8 @@ button{background:#6d28d9;color:#fff}a.btn{background:#efeafd;color:#4c1d95}ul{p
 <body>
 <main>
 <h1>aW Todo has moved</h1>
-<p>The aW Todo app is closed. The free tools from the same team are now on <a href="https://alienweb.in/">AlienWeb</a>.</p>
-<div id="saved" hidden>
-<p><strong>Your tasks are still saved in this browser.</strong> Download them before you go: they will not be available on AlienWeb.</p>
-<button type="button" id="dl">Download my tasks</button>
-<ul id="list"></ul>
-</div>
+<p>aW Todo is now the <a href="https://alienweb.in/tools/todo-list">AlienWeb To-Do List &amp; Focus Timer</a>, with a focus timer, focus mode and progress tracking. Your saved tasks come with you automatically.</p>
 <p><a class="btn" href="https://alienweb.in/privacy-policy">Continue to AlienWeb</a></p>
 </main>
-<script>
-(function () {
-  var tasks = window.__tasks; if (!tasks || !tasks.length) return;
-  document.getElementById('saved').hidden = false;
-  var ul = document.getElementById('list');
-  tasks.forEach(function (t) { var li = document.createElement('li'); li.textContent = (t.text || '') + (t.dueDate ? ' (due ' + t.dueDate + ')' : ''); if (t.completed) li.className = 'done'; ul.appendChild(li); });
-  document.getElementById('dl').onclick = function () {
-    var lines = tasks.map(function (t) { return (t.completed ? '[x] ' : '[ ] ') + (t.text || '') + (t.priority ? '  | priority: ' + t.priority : '') + (t.dueDate ? '  | due: ' + t.dueDate : ''); });
-    var blob = new Blob(['My tasks from aW Todo (' + new Date().toISOString().slice(0, 10) + ')\r\n\r\n' + lines.join('\r\n') + '\r\n'], { type: 'text/plain' });
-    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-tasks.txt'; document.body.appendChild(a); a.click(); a.remove();
-  };
-})();
-</script>
 </body>
 </html>
